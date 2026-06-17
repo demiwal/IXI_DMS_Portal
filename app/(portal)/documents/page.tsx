@@ -12,7 +12,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Re
     .eq("is_deleted", false)
     .eq("is_upload_complete", true)
     .order("created_at", { ascending: false });
-  if (searchParams.q) query = query.textSearch("search_vector", searchParams.q, { type: "websearch" });
+  if (searchParams.q) query = query.textSearch("search_vector", searchParams.q);
   if (searchParams.visibility) query = query.eq("visibility", searchParams.visibility);
   const { data: docs } = await query.limit(100);
   return (
