@@ -100,7 +100,7 @@ export class HostingerQuery {
     return this;
   }
 
-  textSearch(_: string, value: string) {
+  textSearch(_: string, value: string, _options?: Record<string, unknown>) {
     this.conditions.push({ column: "search", op: "like", value });
     return this;
   }
@@ -216,7 +216,7 @@ export class HostingerClient {
         return { data: { user: null }, error: { message: error instanceof Error ? error.message : "Session lookup failed" } };
       }
     },
-    signInWithOtp: async ({ email }: { email: string }) => {
+    signInWithOtp: async ({ email }: { email: string; options?: { shouldCreateUser?: boolean } }) => {
       try {
         await sendOtp(email);
         return { data: {}, error: null };
@@ -224,7 +224,7 @@ export class HostingerClient {
         return { data: null, error: { message: error instanceof Error ? error.message : "Unable to send OTP" } };
       }
     },
-    verifyOtp: async ({ email, token }: { email: string; token: string }) => {
+    verifyOtp: async ({ email, token }: { email: string; token: string; type?: string }) => {
       try {
         const profile = await verifyOtp(email, token);
         return { data: { user: { id: profile.id, email: profile.email } }, error: null };
